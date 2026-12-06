@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide-Skiff — a point and click game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0a141f;
+    height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #wrap {
+    width: 768px;
+  }
+  canvas {
+    display: block;
+    width: 768px;
+    height: 480px;
+    background: #101f30;
+  }
+  #help {
+    color: #c9b896;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 10px 4px 0;
+  }
+  #help b { color: #f4ead2; }
+  #selftest {
+    color: #7dd87d;
+    font: 12px monospace;
+    white-space: pre-wrap;
+    padding: 8px 4px 0;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="768" height="480"></canvas>
+  <div id="help">
+    <b>Tide-Skiff.</b> The tide is going out — launch the skiff before the water leaves.
+    Click what glints: the key by the window, the padlocked door, the rope, the bucket, the oar.
+    Wren walks to what you click. Arrow keys move her; Enter uses the nearest hotspot.
+  </div>
+  <div id="selftest"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
