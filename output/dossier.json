@@ -193,6 +193,7 @@
   "determinism": {
     "actionLogsIdenticalAcrossRuns": true,
     "screenshotBytesIdenticalAcrossRuns": true,
+    "screenshotsSource": "chromium",
     "pass": true
   },
   "notes": [
