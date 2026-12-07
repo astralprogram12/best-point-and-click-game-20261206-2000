@@ -3,55 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tide-Skiff — a point and click game</title>
+<title>SILT LANTERN — a point-and-click tide tale</title>
 <style>
   html, body {
-    margin: 0;
-    padding: 0;
-    background: #0a141f;
-    height: 100%;
+    margin: 0; padding: 0; background: #08181d; min-height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    font-family: Georgia, "Times New Roman", serif;
+  .wrap {
+    max-width: 1024px; margin: 0 auto; padding: 12px;
   }
-  #wrap {
-    width: 768px;
+  header {
+    display: flex; align-items: baseline; gap: 14px; padding: 6px 4px 10px;
+  }
+  header h1 {
+    margin: 0; color: #e8b93a; font-size: 26px; letter-spacing: 3px;
+  }
+  header p {
+    margin: 0; color: #9fb8bd; font-size: 14px;
   }
   canvas {
-    display: block;
-    width: 768px;
-    height: 480px;
-    background: #101f30;
+    display: block; width: 100%; height: auto; border-radius: 10px;
+    background: #0d2b33; cursor: pointer;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.55);
   }
-  #help {
-    color: #c9b896;
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 10px 4px 0;
+  footer {
+    color: #5f7a80; font-size: 13px; padding: 10px 4px 4px; line-height: 1.5;
   }
-  #help b { color: #f4ead2; }
-  #selftest {
-    color: #7dd87d;
-    font: 12px monospace;
-    white-space: pre-wrap;
-    padding: 8px 4px 0;
-  }
+  footer b { color: #9fb8bd; }
 </style>
 </head>
 <body>
-<div id="wrap">
-  <canvas id="game" width="768" height="480"></canvas>
-  <div id="help">
-    <b>Tide-Skiff.</b> The tide is going out — launch the skiff before the water leaves.
-    Click what glints: the key by the window, the padlocked door, the rope, the bucket, the oar.
-    Wren walks to what you click. Arrow keys move her; Enter uses the nearest hotspot.
-  </div>
-  <div id="selftest"></div>
+<div class="wrap">
+  <header>
+    <h1>SILT LANTERN</h1>
+    <p>A point-and-click tide tale — Nia &amp; Miso. Light the lantern, open the gate, ring the bell.</p>
+  </header>
+  <canvas id="game" width="1024" height="1024" aria-label="SILT LANTERN game"></canvas>
+  <footer>
+    <b>How to play:</b> Click hotspots to act. Find the brass key, open the shed, gather oil &amp; wick,
+    light the lantern, then open the tide gate — by crank (three turns) or by tying the rope early
+    and letting Miso haul the chain. Ring the ferry bell to win. Par is 16 actions;
+    15 or fewer earns three stars. <b>UNDO</b> steps back one action; <b>RESET</b> starts over.
+  </footer>
 </div>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./app.mjs"></script>
 </body>
 </html>
