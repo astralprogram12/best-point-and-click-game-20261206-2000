@@ -1,0 +1,204 @@
+{
+  "title": "SILT LANTERN",
+  "competition": "best-point-and-click-game-20261206-2000",
+  "description": "A point-and-click tide tale. Nia and her cat Miso must light the lantern and open the tide gate before the tide comes in — by crank (three turns) or by tying the rope early and letting Miso haul the chain.",
+  "version": "2.0.0",
+  "par": 16,
+  "threeStarMaxActions": 15,
+  "scenes": [
+    "yard",
+    "shed",
+    "gate"
+  ],
+  "hotspots": 10,
+  "hotspotList": [
+    "Brass Key (yard)",
+    "Shed Door (yard)",
+    "Lantern Post (yard)",
+    "Miso — Talk (yard)",
+    "Oil Flask (shed)",
+    "Wick Tin (shed)",
+    "Rope (shed)",
+    "Crank Handle (shed)",
+    "Gate Wheel (gate)",
+    "Ferry Bell (gate)"
+  ],
+  "chain": [
+    "brass key -> open shed",
+    "oil flask + wick tin -> light the lantern",
+    "crank handle -> tide gate (3 crank turns) OR rope tied early -> Miso hauls the chain",
+    "ring the ferry bell to win"
+  ],
+  "journalEntries": 5,
+  "routes": {
+    "misoHaul": {
+      "actions": 15,
+      "stars": 3,
+      "badge": "CLEAN SHIFT ★★★ · 15/15 + MISO HAUL (no LUCK NOTE, LOW FLAME, rope consumed)",
+      "path": [
+        "takeKey",
+        "unlockShed",
+        "openShed",
+        "openLanternGlass",
+        "goShed",
+        "takeOil",
+        "takeWick",
+        "takeRope",
+        "goYard",
+        "pourOil",
+        "fitWick",
+        "lightLantern",
+        "goGate",
+        "tieRope",
+        "goYard",
+        "talkMiso",
+        "chooseHaul",
+        "signalHaul",
+        "goGate",
+        "ringBell"
+      ],
+      "actionLog": [
+        "1:takeKey:1",
+        "2:unlockShed:2",
+        "3:openShed:3",
+        "4:openLanternGlass:4",
+        "5:takeOil:5",
+        "6:takeWick:6",
+        "7:takeRope:7",
+        "8:pourOil:8",
+        "9:fitWick:9",
+        "10:lightLantern:10",
+        "11:tieRope:11",
+        "12:talkMiso:12",
+        "13:chooseHaul:13",
+        "14:signalHaul:14",
+        "15:ringBell:15"
+      ],
+      "tradeoff": {
+        "actions": 15,
+        "route": "haul",
+        "ropeConsumed": true,
+        "luckNote": false,
+        "flameState": "low",
+        "stars": 3
+      }
+    },
+    "crank": {
+      "actions": 18,
+      "stars": 2,
+      "badge": "CLEAN SHIFT ★★ · 18/15 + ♪ LUCK NOTE (Miso's hint) + STEADY FLAME",
+      "path": [
+        "takeKey",
+        "unlockShed",
+        "openShed",
+        "openLanternGlass",
+        "goShed",
+        "takeOil",
+        "takeWick",
+        "takeCrank",
+        "goYard",
+        "pourOil",
+        "fitWick",
+        "lightLantern",
+        "goGate",
+        "attachCrank",
+        "liftSluice",
+        "takeUpSlack",
+        "crankTurn",
+        "crankTurn",
+        "crankTurn",
+        "lockGateOpen",
+        "ringBell"
+      ],
+      "actionLog": [
+        "1:takeKey:1",
+        "2:unlockShed:2",
+        "3:openShed:3",
+        "4:openLanternGlass:4",
+        "5:takeOil:5",
+        "6:takeWick:6",
+        "7:takeCrank:7",
+        "8:pourOil:8",
+        "9:fitWick:9",
+        "10:lightLantern:10",
+        "11:attachCrank:11",
+        "12:liftSluice:12",
+        "13:takeUpSlack:13",
+        "14:crankTurn:14",
+        "15:crankTurn:15",
+        "16:crankTurn:16",
+        "17:lockGateOpen:17",
+        "18:ringBell:18"
+      ],
+      "tradeoff": {
+        "actions": 18,
+        "route": "crank",
+        "luckNote": true,
+        "flameState": "steady",
+        "stars": 2
+      }
+    }
+  },
+  "tradeoff": {
+    "summary": "The Miso-haul route is faster (15 actions, 3 stars) but costly: the rope is CONSUMED by the haul, Miso cannot give the hint that unlocks the LUCK NOTE (so the haul route forgoes it), and the flame ends LOW. The crank route is slower (18 actions, 2 stars) but earns the LUCK NOTE (Miso is free to give the hint) and ends with a STEADY FLAME. The choice is meaningful: speed + 3 stars vs LUCK NOTE + STEADY FLAME.",
+    "haulCosts": [
+      "rope consumed by the haul",
+      "no LUCK NOTE (Miso hauling, cannot give the hint)",
+      "LOW FLAME finale"
+    ],
+    "crankRewards": [
+      "♪ LUCK NOTE (Miso's hint)",
+      "STEADY FLAME finale"
+    ]
+  },
+  "solver": {
+    "reachableStates": 4001,
+    "deadStates": 0,
+    "softLockFree": true,
+    "overallVisited": 2034,
+    "crankVisited": 2024
+  },
+  "screenshots": [
+    {
+      "name": "hero",
+      "file": "1-hero.png",
+      "sha256": "5a3f87bdf7143dae126d978c65f61ae1bad0a4fece46b6a69c5f2af0490698c1",
+      "bytes": 104456
+    },
+    {
+      "name": "feedback",
+      "file": "2-feedback.png",
+      "sha256": "f3c828a0ca525068958399d8bd3ea455e6b13c6047290af29fc35f75931ae7b9",
+      "bytes": 91907
+    },
+    {
+      "name": "dialogue",
+      "file": "3-dialogue.png",
+      "sha256": "9282227dd3b9383a4afe0c67a8dfc38a33a2a67451442ca09ff5c4532b0ac854",
+      "bytes": 171379
+    },
+    {
+      "name": "climax",
+      "file": "4-climax.png",
+      "sha256": "5e642fc3ca9728b37463c8bfc93743053a8733ac2d40637d5109d68e7f967053",
+      "bytes": 119730
+    },
+    {
+      "name": "climax-crank",
+      "file": "5-climax-crank.png",
+      "sha256": "9d587b1075147c12801d0e06c6af527bf515c3d3a89ba1510833df3f963b6aaf",
+      "bytes": 146004
+    }
+  ],
+  "determinism": {
+    "actionLogsIdenticalAcrossRuns": true,
+    "screenshotBytesIdenticalAcrossRuns": true,
+    "pass": true
+  },
+  "notes": [
+    "Fresh implementation written from the prose spec; no prior SILT or TIDE-SKIFF code read or copied.",
+    "State-aware replay prompt: a 3-star win shows \"★ ★ ★ PERFECT\", never \"REPLAY FOR ★★★\".",
+    "Hotspot count is 10 (9 puzzle hotspots + the rope pickup); the spec listed 9.",
+    "Tradeoff (trio review): haul route consumes the rope, forgoes the LUCK NOTE, ends LOW FLAME; crank route earns the LUCK NOTE (Miso's hint) and ends STEADY FLAME. Both finales are screenshotted (4-climax haul, 5-climax-crank)."
+  ]
+}
