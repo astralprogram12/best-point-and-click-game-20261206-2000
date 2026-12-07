@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILT LANTERN — a point-and-click tide tale</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #08181d; min-height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap {
+    max-width: 1024px; margin: 0 auto; padding: 12px;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 14px; padding: 6px 4px 10px;
+  }
+  header h1 {
+    margin: 0; color: #e8b93a; font-size: 26px; letter-spacing: 3px;
+  }
+  header p {
+    margin: 0; color: #9fb8bd; font-size: 14px;
+  }
+  canvas {
+    display: block; width: 100%; height: auto; border-radius: 10px;
+    background: #0d2b33; cursor: pointer;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.55);
+  }
+  footer {
+    color: #5f7a80; font-size: 13px; padding: 10px 4px 4px; line-height: 1.5;
+  }
+  footer b { color: #9fb8bd; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SILT LANTERN</h1>
+    <p>A point-and-click tide tale — Nia &amp; Miso. Light the lantern, open the gate, ring the bell.</p>
+  </header>
+  <canvas id="game" width="1024" height="1024" aria-label="SILT LANTERN game"></canvas>
+  <footer>
+    <b>How to play:</b> Click hotspots to act. Find the brass key, open the shed, gather oil &amp; wick,
+    light the lantern, then open the tide gate — by crank (three turns) or by tying the rope early
+    and letting Miso haul the chain. Ring the ferry bell to win. Par is 16 actions;
+    15 or fewer earns three stars. <b>UNDO</b> steps back one action; <b>RESET</b> starts over.
+  </footer>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
